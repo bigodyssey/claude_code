@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>健身计划执行器</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💪 健身计划执行器</h1>
+            <p class="subtitle">记录你的每一次进步</p>
+        </header>
+
+        <!-- 主视图切换 -->
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-view="plans">计划列表</button>
+            <button class="tab-btn" data-view="execute">执行计划</button>
+            <button class="tab-btn" data-view="history">历史记录</button>
+        </nav>
+
+        <!-- 计划列表视图 -->
+        <div id="plans-view" class="view active">
+            <div class="view-header">
+                <h2>我的健身计划</h2>
+                <button class="btn btn-primary" id="add-plan-btn">+ 新建计划</button>
+            </div>
+
+            <div id="plans-list" class="plans-list">
+                <!-- 计划卡片将动态插入这里 -->
+            </div>
+
+            <div id="empty-state" class="empty-state">
+                <p>还没有健身计划</p>
+                <p>点击"新建计划"开始创建你的第一个计划</p>
+            </div>
+        </div>
+
+        <!-- 执行计划视图 -->
+        <div id="execute-view" class="view">
+            <div id="no-plan-selected" class="empty-state">
+                <p>请先选择一个计划开始训练</p>
+                <button class="btn btn-secondary" id="go-to-plans">查看计划列表</button>
+            </div>
+
+            <div id="execution-content" class="execution-content" style="display: none;">
+                <div class="execution-header">
+                    <h2 id="current-plan-name"></h2>
+                    <button class="btn btn-danger" id="stop-execution">结束训练</button>
+                </div>
+
+                <div class="progress-summary">
+                    <div class="progress-item">
+                        <span class="progress-label">已完成</span>
+                        <span class="progress-value" id="completed-exercises">0</span>
+                    </div>
+                    <div class="progress-item">
+                        <span class="progress-label">总动作</span>
+                        <span class="progress-value" id="total-exercises">0</span>
+                    </div>
+                </div>
+
+                <div id="exercises-execution-list" class="exercises-list">
+                    <!-- 动作执行卡片将动态插入这里 -->
+                </div>
+
+                <button class="btn btn-success btn-large" id="finish-workout">完成训练</button>
+            </div>
+        </div>
+
+        <!-- 历史记录视图 -->
+        <div id="history-view" class="view">
+            <div class="view-header">
+                <h2>训练历史</h2>
+            </div>
+
+            <div id="history-list" class="history-list">
+                <!-- 历史记录将动态插入这里 -->
+            </div>
+
+            <div id="history-empty-state" class="empty-state">
+                <p>还没有训练记录</p>
+                <p>完成你的第一次训练来查看历史记录</p>
+            </div>
+        </div>
+
+        <!-- 创建/编辑计划模态框 -->
+        <div id="plan-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-title">新建健身计划</h3>
+                    <button class="close-btn" id="close-modal">&times;</button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="plan-name">计划名称</label>
+                        <input type="text" id="plan-name" placeholder="例如：胸部训练日" maxlength="50">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="plan-description">计划描述（可选）</label>
+                        <textarea id="plan-description" placeholder="描述这个计划的目标和内容" rows="3" maxlength="200"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>训练动作</label>
+                        <div id="exercises-list" class="modal-exercises-list">
+                            <!-- 动作列表将动态插入这里 -->
+                        </div>
+                        <button class="btn btn-secondary btn-small" id="add-exercise-btn">+ 添加动作</button>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" id="cancel-modal">取消</button>
+                    <button class="btn btn-primary" id="save-plan">保存计划</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
